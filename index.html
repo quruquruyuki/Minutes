@@ -224,7 +224,7 @@
   <select id="sTEngine"><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select>
   <label>議事録づくりに使うAI</label>
   <select id="sSEngine"><option value="claude">Claude</option><option value="gemini">Gemini</option></select>
-  <label>使うモデル（全アプリ共通の設定）</label><div class="hint" id="sModelInfo" style="white-space:pre-line">Orbixから読み込み中…</div>
+  <label>使うモデル（全アプリ共通の設定）</label><div class="hint" id="sModelInfo" style="white-space:pre-line">Hubitから読み込み中…</div>
   <label>よく出る言葉・会議（読点区切り。聞き間違いが減ります）</label>
   <textarea id="sHint" placeholder="例：〇〇病院、勉強会、説明会"></textarea>
   <label>よく出る言葉・セミナー（疾患名・製品名・試験名など）</label>
@@ -234,7 +234,7 @@
   <div id="dictList"></div>
   <div class="row" style="justify-content:flex-start"><button id="dictAdd">＋ 追加</button></div>
   <label>録音の区切り（分）</label><input id="sSeg" type="number" min="1" max="20">
-  <label>料金表示の為替レート</label><div class="hint" id="sRateInfo">Orbixから読み込み中…</div>
+  <label>料金表示の為替レート</label><div class="hint" id="sRateInfo">Hubitから読み込み中…</div>
   <div class="hint" style="margin-top:12px">仕事の会議ではOpenAI＋Claudeがおすすめです。Geminiの無料枠は送った内容がGoogleの改善に使われることがあります。</div>
   <div class="row" style="justify-content:space-between"><button id="sLogout">ログアウト</button><span><button id="sClose">閉じる</button> <button class="primary" id="sSave">保存</button></span></div>
 </div></dialog>
@@ -285,12 +285,12 @@ $("sSave").onclick = () => {
 // 為替レートは全アプリ共通の設定（Supabase の app_settings / global / usd_jpy、毎日自動更新）から読む
 let RATE = { v: 155, at: null };
 try { const c = JSON.parse(localStorage.getItem("shared-usd-jpy") || "null"); if (c?.v) RATE = c; } catch {}
-const rateInfo = () => `1ドル＝${RATE.v}円` + (RATE.at ? `（${new Date(RATE.at).toLocaleDateString("ja-JP")}更新・全アプリ共通／自動更新）` : "（Orbixの設定をまだ読めていません）");
+const rateInfo = () => `1ドル＝${RATE.v}円` + (RATE.at ? `（${new Date(RATE.at).toLocaleDateString("ja-JP")}更新・全アプリ共通／自動更新）` : "（Hubitの設定をまだ読めていません）");
 // AIモデルも全アプリ共通の設定（app_settings / minutes）で決める。ここでは表示用に読むだけ（実際の選択は関数側）
 let MODELS = {};
 try { MODELS = JSON.parse(localStorage.getItem("shared-minutes-models") || "{}") || {}; } catch {}
 const modelInfo = () => {
-  const m = MODELS; if (!m.summary_model) return "（Orbixの設定をまだ読めていません）";
+  const m = MODELS; if (!m.summary_model) return "（Hubitの設定をまだ読めていません）";
   return `文字起こし：${S.tEngine==="gemini" ? m.gemini_model : m.transcribe_model}\nまとめ・標準：${S.sEngine==="gemini" ? m.gemini_model : m.summary_model}\nまとめ・高精度：${S.sEngine==="gemini" ? m.gemini_model : m.summary_model_hq}`;
 };
 async function loadRate() {
